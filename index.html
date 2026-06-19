@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Plátanos — La fruta versátil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:        oklch(0.97 0.025 88);
+    --cream-deep:   oklch(0.94 0.04 86);
+    --ink:          oklch(0.28 0.03 60);
+    --ink-soft:     oklch(0.45 0.04 60);
+    --muted:        oklch(0.55 0.04 65);
+    --border:       oklch(0.88 0.05 84);
+    --banana:       oklch(0.86 0.17 92);
+    --amber:        oklch(0.74 0.16 70);
+    --peel:         oklch(0.50 0.09 55);
+    --leaf:         oklch(0.52 0.11 142);
+    --leaf-deep:    oklch(0.38 0.09 145);
+    --shadow:       0 1px 0 oklch(0.28 0.03 60 / 0.04), 0 18px 40px -28px oklch(0.28 0.03 60 / 0.25);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --maxw: 1120px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection{ background: var(--banana); color: var(--peel); }
+
+  .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position: sticky; top:0; z-index: 20;
+    backdrop-filter: saturate(140%) blur(8px);
+    background: oklch(0.97 0.025 88 / 0.82);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family: var(--serif); font-weight:600; font-size: 22px;
+    letter-spacing:-0.01em; color: var(--peel); text-decoration:none;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .dot{
+    width:10px; height:18px; border-radius: 50% / 70%;
+    background: var(--amber); transform: rotate(-8deg);
+    box-shadow: inset 0 -2px 0 oklch(0.65 0.16 72);
+  }
+  nav.links{ display:flex; gap:26px; }
+  nav.links a{
+    color: var(--ink-soft); text-decoration:none; font-size:14.5px; font-weight:500;
+    transition: color .18s ease;
+  }
+  nav.links a:hover{ color: var(--peel); }
+  @media (max-width: 640px){ nav.links{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  section.hero{
+    padding: 96px 0 72px;
+    background:
+      radial-gradient(120% 80% at 80% 0%, oklch(0.92 0.09 92 / 0.7), transparent 60%),
+      radial-gradient(90% 70% at 0% 30%, oklch(0.90 0.06 75 / 0.55), transparent 55%),
+      var(--cream);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  @media (max-width: 880px){ .hero-grid{ grid-template-columns:1fr; gap:36px; } }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color: var(--leaf-deep);
+    background: oklch(0.92 0.05 142 / 0.5);
+    padding:6px 12px; border-radius: 999px; border:1px solid oklch(0.82 0.08 142 / 0.4);
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; border-radius:50%; background: var(--leaf); }
+  h1.title{
+    font-family: var(--serif); font-weight:600;
+    font-size: clamp(44px, 6.4vw, 78px); line-height: 1.02;
+    letter-spacing:-0.025em; margin: 22px 0 0;
+    color: var(--ink);
+  }
+  h1.title em{
+    font-style: italic; font-weight:500;
+    color: var(--peel);
+    background: linear-gradient(180deg, transparent 62%, oklch(0.86 0.17 92 / 0.55) 62%);
+    padding: 0 2px;
+  }
+  .lede{
+    margin-top: 22px; max-width: 52ch; font-size: 19px; color: var(--ink-soft);
+  }
+  .hero-cta{ margin-top: 30px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family: var(--sans); font-weight:600; font-size:15px;
+    padding:13px 22px; border-radius: 10px; text-decoration:none;
+    transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+    cursor:pointer; border:none;
+  }
+  .btn-primary{ background: var(--peel); color: var(--cream); }
+  .btn-primary:hover{ background: oklch(0.42 0.09 55); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn-ghost{ background: transparent; color: var(--ink); border:1px solid var(--border); }
+  .btn-ghost:hover{ border-color: var(--peel); color: var(--peel); }
+  .btn .arrow{ transition: transform .2s ease; }
+  .btn:hover .arrow{ transform: translateX(3px); }
+
+  /* hero visual: stylized banana */
+  .hero-visual{
+    position:relative; aspect-ratio: 1 / 1;
+    display:grid; place-items:center;
+  }
+  .banana-svg{ width: 100%; max-width: 460px; filter: drop-shadow(0 30px 40px oklch(0.4 0.1 60 / 0.25)); }
+  .hero-stats{
+    position:absolute; bottom: 4%; left: 0; right:0;
+    display:flex; justify-content:center; gap: 28px;
+    font-size: 13px; color: var(--muted);
+  }
+  .hero-stats span b{ color: var(--peel); font-weight:600; }
+
+  /* ---------- Section frame ---------- */
+  section.block{ padding: 88px 0; border-top:1px solid var(--border); }
+  .sec-head{ max-width: 64ch; margin-bottom: 48px; }
+  .sec-num{
+    font-family: var(--serif); font-style:italic; font-weight:500;
+    color: var(--amber); font-size: 15px; letter-spacing: 0.02em;
+  }
+  h2.sec-title{
+    font-family: var(--serif); font-weight:600;
+    font-size: clamp(32px, 4vw, 46px); line-height:1.08;
+    letter-spacing:-0.02em; margin: 10px 0 14px; color: var(--ink);
+  }
+  .sec-sub{ font-size: 18px; color: var(--ink-soft); }
+
+  /* ---------- Versatility intro ---------- */
+  .versa{
+    display:grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items:start;
+  }
+  @media (max-width: 880px){ .versa{ grid-template-columns:1fr; gap:32px; } }
+  .versa p{ font-size: 18px; color: var(--ink-soft); margin: 0 0 18px; }
+  .versa p:first-child::first-letter{
+    font-family: var(--serif); font-weight:600;
+    font-size: 64px; line-height: 0.85; float:left;
+    color: var(--peel); margin: 6px 12px 0 0;
+  }
+  .pull{
+    border-left: 3px solid var(--amber);
+    padding: 8px 0 8px 22px;
+    font-family: var(--serif); font-style:italic; font-weight:500;
+    font-size: 22px; line-height:1.35; color: var(--ink);
+  }
+  .pull cite{ display:block; margin-top:10px; font-style:normal; font-family:var(--sans);
+    font-size: 13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color: var(--leaf-deep); }
+
+  /* ---------- Varieties ---------- */
+  .var-grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
+  }
+  .var-card{
+    background: var(--cream-deep);
+    border:1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 24px 24px;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    position: relative; overflow:hidden;
+  }
+  .var-card:hover{ transform: translateY(-3px); box-shadow: var(--shadow); border-color: oklch(0.82 0.08 86); }
+  .var-card .swatch{
+    width: 44px; height: 30px; border-radius: 50% / 65%;
+    margin-bottom: 18px; transform: rotate(-12deg);
+    box-shadow: inset 0 -3px 0 oklch(0.0 0 0 / 0.12);
+  }
+  .var-card h3{
+    font-family: var(--serif); font-weight:600; font-size: 22px;
+    margin: 0 0 4px; letter-spacing:-0.01em;
+  }
+  .var-card .lat{ font-style:italic; font-size: 13.5px; color: var(--muted); margin-bottom: 12px; display:block; }
+  .var-card p{ font-size: 15px; color: var(--ink-soft); margin: 0 0 14px; }
+  .var-card .tags{ display:flex; gap:6px; flex-wrap:wrap; }
+  .tag{
+    font-size: 12px; font-weight:500; color: var(--peel);
+    background: oklch(0.90 0.05 86); padding: 4px 9px; border-radius: 6px;
+  }
+
+  /* ---------- Recipes ---------- */
+  .recipes{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px;
+  }
+  .recipe{
+    background: var(--cream);
+    border:1px solid var(--border);
+    border-radius: 18px;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .recipe:hover{ box-shadow: var(--shadow); transform: translateY(-2px); }
+  .recipe .photo{
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, var(--banana), var(--amber));
+    position:relative; overflow:hidden;
+  }
+  .recipe .photo::after{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 70% 30%, oklch(0.96 0.05 90 / 0.6), transparent 50%),
+      radial-gradient(circle at 20% 80%, oklch(0.4 0.09 55 / 0.25), transparent 55%);
+  }
+  .recipe .photo .glyph{
+    position:absolute; inset:0; display:grid; place-items:center;
+    font-family: var(--serif); font-style:italic; font-weight:600;
+    font-size: 56px; color: oklch(0.95 0.04 88 / 0.85);
+    text-shadow: 0 2px 12px oklch(0.4 0.1 55 / 0.3);
+  }
+  .recipe .body{ padding: 22px 22px 24px; display:flex; flex-direction:column; flex:1; }
+  .recipe .meta{
+    display:flex; gap: 14px; font-size: 12.5px; color: var(--muted);
+    font-weight:500; letter-spacing:.03em; margin-bottom: 10px;
+  }
+  .recipe .meta span{ display:inline-flex; align-items:center; gap:5px; }
+  .recipe h3{
+    font-family: var(--serif); font-weight:600; font-size: 23px;
+    margin: 0 0 8px; letter-spacing:-0.01em; color: var(--ink);
+  }
+  .recipe p{ font-size: 15px; color: var(--ink-soft); margin: 0 0 18px; flex:1; }
+  .recipe .ingr{ font-size: 13.5px; color: var(--muted); border-top:1px dashed var(--border); padding-top: 14px; }
+  .recipe .ingr b{ color: var(--ink-soft); font-weight:600; }
+
+  /* ---------- Curious facts ---------- */
+  .facts{
+    display:grid; grid-template-columns: repeat(12, 1fr); gap: 18px;
+  }
+  .fact{
+    background: var(--cream-deep);
+    border:1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 26px;
+    position:relative;
+  }
+  .fact.big{ grid-column: span 7; }
+  .fact.med{ grid-column: span 5; }
+  .fact.sm{ grid-column: span 4; }
+  @media (max-width: 880px){
+    .fact.big, .fact.med, .fact.sm{ grid-column: span 12; }
+  }
+  .fact .fnum{
+    font-family: var(--serif); font-style:italic; font-weight:500;
+    color: var(--amber); font-size: 14px; letter-spacing:.04em;
+  }
+  .fact h3{
+    font-family: var(--serif); font-weight:600; font-size: 24px;
+    margin: 8px 0 10px; line-height:1.2; letter-spacing:-0.01em;
+  }
+  .fact p{ margin:0; color: var(--ink-soft); font-size: 15.5px; }
+  .fact .big-num{
+    font-family: var(--serif); font-weight:600;
+    font-size: 64px; line-height:1; color: var(--peel);
+    letter-spacing:-0.03em; display:block; margin: 4px 0 6px;
+  }
+  .fact .big-num small{ font-size: 22px; color: var(--ink-soft); font-weight:500; }
+
+  /* ---------- Footer ---------- */
+  footer.foot{
+    padding: 56px 0 40px; border-top:1px solid var(--border);
+    background: var(--cream-deep);
+  }
+  .foot-grid{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; }
+  .foot p{ color: var(--muted); font-size: 14px; margin: 6px 0 0; max-width: 46ch; }
+  .foot .brand{ font-size: 24px; }
+
+  /* motion respect */
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#"><span class="dot"></span>Plátanos</a>
+    <nav class="links">
+      <a href="#versatil">Versatilidad</a>
+      <a href="#variedades">Variedades</a>
+      <a href="#recetas">Recetas</a>
+      <a href="#curiosidades">Curiosidades</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">La fruta versátil</span>
+      <h1 class="title">Una fruta humble,<br>mil <em>posibilidades</em>.</h1>
+      <p class="lede">Dulce al desayuno, cremosa en repostería, salada en la cocina tropical. El plátano atraviesa continentes, estaciones y recetas sin perder su carácter.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#recetas">Explorar recetas <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#variedades">Ver variedades</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="banana-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="oklch(0.9 0.17 95)"/>
+            <stop offset="1" stop-color="oklch(0.72 0.16 72)"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="oklch(0.5 0.1 55)"/>
+            <stop offset="1" stop-color="oklch(0.32 0.06 55)"/>
+          </linearGradient>
+        </defs>
+        <!-- stem -->
+        <rect x="270" y="58" width="14" height="48" rx="4" fill="url(#g2)"/>
+        <!-- banana body -->
+        <path d="M280 80 C 300 140, 300 240, 180 320 C 130 350, 80 340, 70 320 C 110 300, 160 280, 210 220 C 270 150, 270 110, 280 80 Z" fill="url(#g1)" stroke="oklch(0.55 0.12 72)" stroke-width="2"/>
+        <!-- ridge highlight -->
+        <path d="M278 88 C 296 145, 290 235, 175 312" fill="none" stroke="oklch(0.95 0.1 95 / 0.7)" stroke-width="3" stroke-linecap="round"/>
+        <!-- tip -->
+        <circle cx="72" cy="320" r="6" fill="oklch(0.35 0.07 55)"/>
+      </svg>
+      <div class="hero-stats">
+        <span><b>1000+</b> variedades</span>
+        <span><b>120M</b> toneladas/año</span>
+        <span><b>#1</b> fruta del mundo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="versatil">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01 — Versatilidad</span>
+      <h2 class="sec-title">De la piel a la semilla, todo aprovecha.</h2>
+      <p class="sec-sub">El plátano es raro entre las frutas: se come crudo, cocido, frito, asado, fermentado y horneado. Su almidón y su dulzor natural sustituyen ingredientes procesados en decenas de recetas.</p>
+    </div>
+    <div class="versa">
+      <div>
+        <p>Maduro, el plátano concentra azúcares que endulzan sin necesidad de añadir azúcar refinado: por eso protagoniza panes, brownies y helados. Aún verde, su almidón resistente alimenta la microbiota y se vuelve harina sin gluten. Y en la cocina tropical de África, Asia y el Caribe, el plátano macho se fríe, se muele y se sirve como acompañamiento salado, exactamente como una patata.</p>
+        <p>No es exagerado decir que pocas frutas cubren tantos roles: postre, desayuno, snack, guarnición, espesante y fermento. Una sola pieza cabe en la mochila, no requiere cuchillo y se pela con los dedos.</p>
+      </div>
+      <blockquote class="pull">
+        “El plátano es la fruta que mejor entiende al ser humano: viene en su propio envase, madura a su lado y nunca pide una cuchara.”
+        <cite>Folklore culinario tropical</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="variedades">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02 — Variedades</span>
+      <h2 class="sec-title">Más allá del Cavendish.</h2>
+      <p class="sec-sub">El supermercado muestra una sola cara del plátano. Hay más de mil variedades cultivadas en el mundo, con perfiles de dulzor, textura y uso radicalmente distintos.</p>
+    </div>
+    <div class="var-grid">
+      <article class="var-card">
+        <div class="swatch" style="background:oklch(0.86 0.16 92)"></div>
+        <h3>Cavendish</h3>
+        <span class="lat">Musa acuminata ‘Cavendish’</span>
+        <p>La variedad global: el 95 % del comercio mundial. Pulpa cremosa, piel fina, dulzor medio. La que conoces.</p>
+        <div class="tags"><span class="tag">Dulce</span><span class="tag">Crudo</span><span class="tag">Exportación</span></div>
+      </article>
+
+      <article class="var-card">
+        <div class="swatch" style="background:oklch(0.78 0.14 78)"></div>
+        <h3>Gros Michel</h3>
+        <span class="lat">Musa acuminata ‘Gros Michel’</span>
+        <p>El rey de los plátanos hasta 1960, desplazado por una plaga. Más robusto y aromático que el Cavendish; vuelve de la mano de productores artesanales.</p>
+        <div class="tags"><span class="tag">Intenso</span><span class="tag">Herencia</span></div>
+      </article>
+
+      <article class="var-card">
+        <div class="swatch" style="background:oklch(0.82 0.06 70)"></div>
+        <h3>Plátano Macho</h3>
+        <span class="lat">Musa paradisiaca</span>
+        <p>Alargado, almidonado, casi nunca se come crudo. Frito en tostones, molido en mofongo o cocido al vapor: el acompañamiento del Caribe.</p>
+        <div class="tags"><span class="tag">Salado</span><span class="tag">Cocción</span><span class="tag">Tropical</span></div>
+      </article>
+
+      <article class="var-card">
+        <div class="swatch" style="background:oklch(0.55 0.18 25)"></div>
+        <h3>Plátano Rojo</h3>
+        <span class="lat">Musa acuminata ‘Red Dacca’</span>
+        <p>Piel rojo vino, pulpa rosada y notes a frambuesa. Más dulce y suave que el amarillo; bonito en fruta fresca y smoothies.</p>
+        <div class="tags"><span class="tag">Frutal</span><span class="tag">Crudo</span></div>
+      </article>
+
+      <article class="var-card">
+        <div class="swatch" style="background:oklch(0.62 0.10 95)"></div>
+        <h3>Manzano</h3>
+        <span class="lat">Musa ‘Manzano’</span>
+        <p>Plátano corto con un aroma que recuerda a manzana y fresa. Textura firme; popular en Centroamérica para comer fresco.</p>
+        <div class="tags"><span class="tag">Aromático</span><span class="tag">Crudo</span></div>
+      </article>
+
+      <article class="var-card">
+        <div class="swatch" style="background:oklch(0.45 0.08 55)"></div>
+        <h3>Burro</h3>
+        <span class="lat">Musa ‘Burro’</span>
+        <p>Más corto y cuadrado, pulpa densa y levemente ácida. Aguanta cocción sin deshacerse: ideal en guisos y al curry.</p>
+        <div class="tags"><span class="tag">Salado</span><span class="tag">Guiso</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="recetas">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03 — Recetas</span>
+      <h2 class="sec-title">Cuatro maneras de empezar.</h2>
+      <p class="sec-sub">Desde el pan clásico que rescata plátanos maduros hasta un curry salado con plátano verde: recetas reales, probadas y con pocos ingredientes.</p>
+    </div>
+    <div class="recipes">
+
+      <article class="recipe">
+        <div class="photo"><span class="glyph">Pan</span></div>
+        <div class="body">
+          <div class="meta"><span>⏱ 60 min</span><span>● Fácil</span></div>
+          <h3>Pan de plátano clásico</h3>
+          <p>El salvavidas de los plátanos demasiado maduros. Húmedo, aromático, con nueces opcionales. Se conserva días y mejora de un día para otro.</p>
+          <div class="ingr"><b>Base:</b> 3 plátanos maduros · 2 huevos · 180 g harina · 100 g mantequilla · 1 cta. levadura · vainilla · nueces.</div>
+        </div>
+      </article>
+
+      <article class="recipe">
+        <div class="photo"><span class="glyph">Smoothie</span></div>
+        <div class="body">
+          <div class="meta"><span>⏱ 5 min</span><span>● Fácil</span></div>
+          <h3>Smoothie cremoso sin lácteos</h3>
+          <p>Plátano congelado licuado con leche vegetal y cacao: textura de helado, sin azúcar añadido. El plátano hace todo el trabajo de espesor.</p>
+          <div class="ingr"><b>Base:</b> 2 plátanos congelados · 250 ml leche de avena · 1 cda. cacao · 1/2 aguacate (opcional) · hielo.</div>
+        </div>
+      </article>
+
+      <article class="recipe">
+        <div class="photo"><span class="glyph">Tostones</span></div>
+        <div class="body">
+          <div class="meta"><span>⏱ 25 min</span><span>● Fácil</span></div>
+          <h3>Tostones caribeños</h3>
+          <p>Plátano macho verde, frito dos veces y aplastado entre vuelta y vuelta. Crujiente por fuera, suave por dentro; sal y limón al servir.</p>
+          <div class="ingr"><b>Base:</b> 2 plátanos macho verdes · aceite neutro · sal gruesa · limón · ajo machacado (mojito).</div>
+        </div>
+      </article>
+
+      <article class="recipe">
+        <div class="photo"><span class="glyph">Curry</span></div>
+        <div class="body">
+          <div class="meta"><span>⏱ 35 min</span><span>● Media</span></div>
+          <h3>Curry de plátano verde</h3>
+          <p>Plátano verde en dados cocido en leche de coco con curry, comino y cilantro. Un plato vegano del sur de India donde el plátano sustituye a la patata.</p>
+          <div class="ingr"><b>Base:</b> 3 plátanos verdes · 400 ml leche de coco · 2 cda. curry en polvo · comino · jengibre · cilantro.</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="block" id="curiosidades">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04 — Curiosidades</span>
+      <h2 class="sec-title">Cosas que no sabías del plátano.</h2>
+      <p class="sec-sub">Botánica sorprendente, historia industrial y un dato radiactivo que no asusta a nadie.</p>
+    </div>
+    <div class="facts">
+
+      <article class="fact big">
+        <span class="fnum">Hecho 01</span>
+        <h3>El plátano es, botánicamente, una baya.</h3>
+        <p>Pese a crecer en un árbol (que no es árbol: la planta del plátano es una hierba gigante), el plátano cumple la definición de baya: pulpa con semillas procedente de un solo ovario. Las fresas, en cambio, no lo son.</p>
+      </article>
+
+      <article class="fact med">
+        <span class="fnum">Hecho 02</span>
+        <span class="big-num">0.1<small> µSv</small></span>
+        <p>Cada plátano emite una cantidad minúscula de radiación por su potasio-40. Tan pequeña que se usa como unidad informal de comparación: la “dosis plátano”.</p>
+      </article>
+
+      <article class="fact sm">
+        <span class="fnum">Hecho 03</span>
+        <h3>Todos los Cavendish son clones.</h3>
+        <p>Como no tienen semillas viables, se reproducen por esqueje. Cada Cavendish del planeta es genéticamente idéntico al resto.</p>
+      </article>
+
+      <article class="fact sm">
+        <span class="fnum">Hecho 04</span>
+        <h3>Casi se extinguieron una vez.</h3>
+        <p>El Gros Michel, dominante hasta 1960, fue barrido por el hongo Panama. El Cavendish lo sustituyó por ser resistente. Hoy una nueva raza del mismo hongo amenaza de nuevo.</p>
+      </article>
+
+      <article class="fact sm">
+        <span class="fnum">Hecho 05</span>
+        <h3>Maduran con gas natural.</h3>
+        <p>El plátano libera etileno, una hormona vegetal que acelera la madurez. Por eso una manzana junto a plátanos verdes los vuelve amarillos en un día.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#"><span class="dot"></span>Plátanos</a>
+      <p>Una página de divulgación sobre la fruta más cultivada del planeta. Hecha con CSS y un puñado de plátanos maduros.</p>
+    </div>
+    <div>
+      <p style="text-align:right">© 2026 · Página local · Diseño editorial</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
